@@ -28,13 +28,13 @@ def load_documents(docs_path="docs"):
     if len(documents) == 0:
         raise FileNotFoundError(f"no .txt files found in {docs_path} . please add your documents")
     
-    for i ,doc in enumerate(documents[:2]):
-        print(f"\nDocuments{i+1}:")
-        print(f" Source : {doc.metadata['source']}")
-        print(f" content length: {len(doc.page_content)} characters")
-        print(f"content preview: {doc.page_content[:100]}")
+    # for i ,doc in enumerate(documents[:2]):
+    #     print(f"\nDocuments{i+1}:")
+    #     print(f" Source : {doc.metadata['source']}")
+    #     print(f" content length: {len(doc.page_content)} characters")
+    #     print(f"content preview: {doc.page_content[:100]}")
     return documents
-def split_documents(documents,chunk_size = 1000,chunk_overlap = 0):
+def split_documents(documents,chunk_size = 800,chunk_overlap = 0):
     print("splitting doc into chunks")
 
     text_splitter = CharacterTextSplitter(
